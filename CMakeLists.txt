@@ -25,8 +25,8 @@ if(NOT MSVC AND CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_link_options(-fsanitize=address,undefined)
 endif()
 
-add_library(common STATIC src/utils.c)
-target_include_directories(common PUBLIC include)
+add_library(common STATIC src/common.c)
+target_include_directories(common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(common PUBLIC Threads::Threads)
 if(UNIX AND NOT APPLE)
     target_link_libraries(common PUBLIC rt)
@@ -37,5 +37,5 @@ function(add_lab_executable target_name)
     target_link_libraries(${target_name} PRIVATE common)
 endfunction()
 
-add_lab_executable(main src/main.c)
-
+add_lab_executable(parent src/parent.c)
+add_lab_executable(child src/child.c)
