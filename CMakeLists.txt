@@ -26,7 +26,7 @@ if(NOT MSVC AND CMAKE_BUILD_TYPE STREQUAL "Debug")
 endif()
 
 add_library(common STATIC src/common.c)
-target_include_directories(common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/include)
 target_link_libraries(common PUBLIC Threads::Threads)
 if(UNIX AND NOT APPLE)
     target_link_libraries(common PUBLIC rt)

@@ -52,4 +52,4 @@ strace -f -y -e trace=pipe,pipe2,clone,dup2,execve,wait4 ./parent ../files/odd.t
 
 ## Отчёт
 
-`docs/ОС ЛР2 Чеботарь Иван.docx`
+`report/ОС ЛР2 Чеботарь Иван.docx`
