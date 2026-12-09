@@ -6,18 +6,18 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include "../include/common.h"
+#include "./include/common.h"
 
 
 static void read_files(char *buf, size_t size, const char *str) {
     fprintf(stderr, "%s", str);
     if (fgets(buf, size, stdin) == NULL) {
-        fprintf(stderr, "Error reading filename\n");
+        fprintf(stderr, "error reading filename\n");
         exit(1);
     }
     buf[strcspn(buf, "\r\n")] = '\0';
     if (buf[0] == '\0') {
-        fprintf(stderr, "Empty filename\n");
+        fprintf(stderr, "empty filename\n");
         exit(1);
     }
 }

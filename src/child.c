@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "common.h"
+#include "./include/common.h"
 
 void reverse_line(char *s) {
     size_t len = strlen(s);
